@@ -20,8 +20,9 @@ client = OpenAI(
     ),
 )
 
-MODEL = os.getenv("QWEN_CHAT_MODEL", "qwen-plus")
-LOG_PATH = Path("data/agent_logs.jsonl")
+MODEL = os.getenv("QWEN_CHAT_MODEL", "qwen3.8-flash")
+BASE_DIR = Path(__file__).resolve().parent.parent
+LOG_PATH = BASE_DIR / "data" / "agent_logs.jsonl"
 
 TOOLS = [
     {
